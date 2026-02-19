@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reelixy — AI-автоматизація та цифрова трансформація бізнесу</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+
+        :root {
+
+            --primary: #6366f1;
+
+            --primary-dark: #4f46e5;
+
+            --secondary: #8b5cf6;
+
+            --accent: #06b6d4;
+
+            --dark: #0f172a;
+
+            --light: #f8fafc;
+
+            --gray: #64748b;
+
+            --success: #10b981;
+
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+
+        }
+
+
+
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background: var(--light);
+
+            color: var(--dark);
+
+            line-height: 1.6;
+
+            overflow-x: hidden;
+
+        }
+
+
+
+
+        .container {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 0 20px;
+
+        }
+
+
+
+
+        /* Header */
+
+        header {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            backdrop-filter: blur(10px);
+
+            z-index: 1000;
+
+            padding: 15px 0;
+
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+
+        }
+
+
+
+
+        nav {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+
+
+        .logo {
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            background: var(--gradient);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+
+        }
+
+
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 30px;
+
+            list-style: none;
+
+        }
+
+
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: var(--dark);
+
+            font-weight: 500;
+
+            transition: color 0.3s;
+
+        }
+
+
+
+
+        .nav-links a:hover {
+
+            color: var(--primary);
+
+        }
+
+
+
+
+        .cta-btn {
+
+            background: var(--gradient);
+
+            color: white;
+
+            padding: 12px 30px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: transform 0.3s, box-shadow 0.3s;
+
+            text-decoration: none;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            z-index: 10;
+
+            position: relative;
+
+        }
+
+
+
+
+        .cta-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+
+        }
+
+
+
+
+        /* Hero Section */
+
+        .hero {
+
+            padding: 150px 0 100px;
+
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+
+        .hero::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: -50%;
+
+            right: -20%;
+
+            width: 800px;
+
+            height: 800px;
+
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+
+            border-radius: 50%;
+
+        }
+
+
+
+
+        .hero-content {
+
+            display: grid;
+
+            grid-template-columns: 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+
+            text-align: center;
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+            position: relative;
+
+            z-index: 1;
+
+        }
+
+
+
+
+        .hero-text h1 {
+
+            font-size: 52px;
+
+            font-weight: 800;
+
+            line-height: 1.1;
+
+            margin-bottom: 20px;
+
+            background: var(--gradient);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+
+        }
+
+
+
+
+        .hero-text .subtitle {
+
+            font-size: 20px;
+
+            color: var(--gray);
+
+            margin-bottom: 30px;
+
+            line-height: 1.8;
+
+        }
+
+
+
+
+        .hero-badges {
+
+            display: flex;
+
+            gap: 15px;
+
+            margin-bottom: 30px;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+        }
+
+
+
+
+        .badge {
+
+            background: white;
+
+            padding: 8px 16px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+        }
+
+
+
+
+        .badge-icon {
+
+            width: 20px;
+
+            height: 20px;
+
+            background: var(--gradient);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: white;
+
+            font-size: 12px;
+
+        }
+
+
+
+
+        /* Pain Points Section */
+
+        .pain-points {
+
+            padding: 100px 0;
+
+            background: white;
+
+        }
+
+
+
+
+        .section-header {
+
+            text-align: center;
+
+            margin-bottom: 60px;
+
+        }
+
+
+
+
+        .section-header h2 {
+
+            font-size: 42px;
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+
+            color: var(--dark);
+
+        }
+
+
+
+
+        .section-header p {
+
+            font-size: 18px;
+
+            color: var(--gray);
+
+            max-width: 600px;
+
+            margin: 0 auto;
+
+        }
+
+
+
+
+        .pain-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 30px;
+
+        }
+
+
+
+
+        .pain-card {
+
+            background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+
+            padding: 40px 30px;
+
+            border-radius: 20px;
+
+            border-left: 4px solid #ef4444;
+
+            transition: transform 0.3s;
+
+        }
+
+
+
+
+        .pain-card:hover {
+
+            transform: translateY(-5px);
+
+        }
+
+
+
+
+        .pain-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            background: #ef4444;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 20px;
+
+            font-size: 28px;
+
+        }
+
+
+
+
+        .pain-card h3 {
+
+            font-size: 20px;
+
+            font-weight: 600;
+
+            margin-bottom: 10px;
+
+            color: var(--dark);
+
+        }
+
+
+
+
+        .pain-card p {
+
+            color: var(--gray);
+
+            line-height: 1.7;
+
+        }
+
+
+
+
+        /* Solution Section */
+
+        .solution {
+
+            padding: 100px 0;
+
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+
+        }
+
+
+
+
+        .solution-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+
+            gap: 40px;
+
+        }
+
+
+
+
+        .solution-card {
+
+            background: white;
+
+            padding: 50px 40px;
+
+            border-radius: 25px;
+
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+
+            transition: transform 0.3s, box-shadow 0.3s;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+
+        .solution-card::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            height: 4px;
+
+            background: var(--gradient);
+
+        }
+
+
+
+
+        .solution-card:hover {
+
+            transform: translateY(-10px);
+
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+
+        }
+
+
+
+
+        .solution-number {
+
+            width: 50px;
+
+            height: 50px;
+
+            background: var(--gradient);
+
+            border-radius: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: white;
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+            margin-bottom: 25px;
+
+        }
+
+
+
+
+        .solution-card h3 {
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+
+            color: var(--dark);
+
+        }
+
+
+
+
+        .solution-card p {
+
+            color: var(--gray);
+
+            line-height: 1.8;
+
+            font-size: 16px;
+
+        }
+
+
+
+
+        /* Target Audience */
+
+        .audience {
+
+            padding: 100px 0;
+
+            background: white;
+
+        }
+
+
+
+
+        .audience-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+            gap: 25px;
+
+            margin-top: 50px;
+
+        }
+
+
+
+
+        .audience-item {
+
+            background: var(--light);
+
+            padding: 30px 25px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            transition: transform 0.3s;
+
+        }
+
+
+
+
+        .audience-item:hover {
+
+            transform: scale(1.05);
+
+            background: var(--gradient);
+
+        }
+
+
+
+
+        .audience-item:hover h4,
+
+        .audience-item:hover p {
+
+            color: white;
+
+        }
+
+
+
+
+        .audience-icon {
+
+            font-size: 40px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+
+        .audience-item h4 {
+
+            font-size: 18px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+
+            color: var(--dark);
+
+            transition: color 0.3s;
+
+        }
+
+
+
+
+        .audience-item p {
+
+            color: var(--gray);
+
+            font-size: 14px;
+
+            transition: color 0.3s;
+
+        }
+
+
+
+
+        /* AI Section */
+
+        .ai-section {
+
+            padding: 100px 0;
+
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+
+            color: white;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+
+        .ai-section::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: -50%;
+
+            left: -20%;
+
+            width: 600px;
+
+            height: 600px;
+
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+
+            border-radius: 50%;
+
+        }
+
+
+
+
+        .ai-content {
+
+            display: grid;
+
+            grid-template-columns: 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+
+            position: relative;
+
+            z-index: 1;
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+        }
+
+
+
+
+        .ai-text h2 {
+
+            font-size: 42px;
+
+            font-weight: 700;
+
+            margin-bottom: 20px;
+
+            text-align: center;
+
+        }
+
+
+
+
+        .ai-text p {
+
+            font-size: 18px;
+
+            opacity: 0.9;
+
+            margin-bottom: 30px;
+
+            line-height: 1.8;
+
+            text-align: center;
+
+        }
+
+
+
+
+        .ai-features {
+
+            display: grid;
+
+            gap: 20px;
+
+        }
+
+
+
+
+        .ai-feature {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            padding: 20px 25px;
+
+            border-radius: 15px;
+
+            backdrop-filter: blur(10px);
+
+        }
+
+
+
+
+        .ai-feature-icon {
+
+            width: 50px;
+
+            height: 50px;
+
+            background: var(--gradient);
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 24px;
+
+            flex-shrink: 0;
+
+        }
+
+
+
+
+        .ai-feature h4 {
+
+            font-size: 18px;
+
+            font-weight: 600;
+
+            margin-bottom: 5px;
+
+        }
+
+
+
+
+        .ai-feature p {
+
+            font-size: 14px;
+
+            opacity: 0.8;
+
+            margin: 0;
+
+        }
+
+
+
+
+        /* CTA Section */
+
+        .cta-section {
+
+            padding: 100px 0;
+
+            background: var(--gradient);
+
+            text-align: center;
+
+            color: white;
+
+        }
+
+
+
+
+        .cta-section h2 {
+
+            font-size: 48px;
+
+            font-weight: 800;
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+
+        .cta-section p {
+
+            font-size: 20px;
+
+            opacity: 0.95;
+
+            margin-bottom: 40px;
+
+            max-width: 600px;
+
+            margin-left: auto;
+
+            margin-right: auto;
+
+        }
+
+
+
+
+        .cta-btn-white {
+
+            background: white;
+
+            color: var(--primary);
+
+            padding: 16px 40px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            font-weight: 700;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            transition: transform 0.3s, box-shadow 0.3s;
+
+            text-decoration: none;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            z-index: 10;
+
+            position: relative;
+
+        }
+
+
+
+
+        .cta-btn-white:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+        }
+
+
+
+
+        /* Contact Section */
+
+        .contact-section {
+
+            padding: 80px 0;
+
+            background: white;
+
+            text-align: center;
+
+        }
+
+
+
+
+        .contact-section h2 {
+
+            font-size: 36px;
+
+            font-weight: 700;
+
+            margin-bottom: 40px;
+
+        }
+
+
+
+
+        .contact-links {
+
+            display: flex;
+
+            gap: 30px;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+        }
+
+
+
+
+        .contact-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            background: var(--light);
+
+            padding: 20px 35px;
+
+            border-radius: 15px;
+
+            text-decoration: none;
+
+            color: var(--dark);
+
+            font-weight: 600;
+
+            font-size: 18px;
+
+            transition: transform 0.3s, box-shadow 0.3s;
+
+            z-index: 10;
+
+            position: relative;
+
+        }
+
+
+
+
+        .contact-link:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+        }
+
+
+
+
+        .contact-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            background: var(--gradient);
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 22px;
+
+        }
+
+
+
+
+        /* Responsive */
+
+        @media (max-width: 968px) {
+
+            .hero-text h1 {
+
+                font-size: 38px;
+
+            }
+
+
+
+
+            .nav-links {
+
+                display: none;
+
+            }
+
+        }
+
+
+
+
+        @media (max-width: 600px) {
+
+            .hero-text h1 {
+
+                font-size: 32px;
+
+            }
+
+
+
+
+            .section-header h2 {
+
+                font-size: 32px;
+
+            }
+
+
+
+
+            .contact-links {
+
+                flex-direction: column;
+
+                align-items: center;
+
+            }
+
+        }
+
+
+
+
+        /* Animations */
+
+        .fade-in {
+
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            transition: opacity 0.6s, transform 0.6s;
+
+        }
+
+
+
+
+        .fade-in.visible {
+
+            opacity: 1;
+
+            transform: translateY(0);
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="container">
+
+            <nav>
+
+                <div class="logo">Reelixy</div>
+
+                <ul class="nav-links">
+
+                    <li><a href="#pain">Проблеми</a></li>
+
+                    <li><a href="#solution">Рішення</a></li>
+
+                    <li><a href="#ai">AI-агенти</a></li>
+
+                    <li><a href="#audience">Для кого</a></li>
+
+                    <li><a href="#contact">Контакти</a></li>
+
+                </ul>
+
+                <a href="https://calendar.app.google/y3pmdjWDh4fUoBZm7" class="cta-btn" target="_blank" rel="noopener noreferrer">Замовити демо</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="hero-content">
+
+                <div class="hero-text fade-in">
+
+                    <div class="hero-badges">
+
+                        <div class="badge">
+
+                            <span class="badge-icon">✓</span>
+
+                            Instagram Direct
+
+                        </div>
+
+                        <div class="badge">
+
+                            <span class="badge-icon">✓</span>
+
+                            Telegram
+
+                        </div>
+
+                        <div class="badge">
+
+                            <span class="badge-icon">✓</span>
+
+                            Viber
+
+                        </div>
+
+                        <div class="badge">
+
+                            <span class="badge-icon">✓</span>
+
+                            WhatsApp
+
+                        </div>
+
+                    </div>
+
+                    <h1>AI-автоматизація та цифрова трансформація бізнесу</h1>
+
+                    <p class="subtitle">Reelixy — це команда з AI‑автоматизації, яка проводить компанії через цифрову трансформацію: аналізує процеси, проєктує рішення, впроваджує інтеграції та забезпечує підтримку після запуску, щоб результат був не "на словах", а в цифрах.</p>
+
+                    <a href="https://calendar.app.google/y3pmdjWDh4fUoBZm7" class="cta-btn" target="_blank" rel="noopener noreferrer">Замовити демо →</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <section class="pain-points" id="pain">
+
+        <div class="container">
+
+            <div class="section-header fade-in">
+
+                <h2>Головний біль, який ми вирішуємо</h2>
+
+                <p>Якщо заявки йдуть в Direct/месенджери, зазвичай відбувається одне й те саме:</p>
+
+            </div>
+
+            <div class="pain-grid">
+
+                <div class="pain-card fade-in">
+
+                    <div class="pain-icon">📉</div>
+
+                    <h3>Ліди губляться в чатах</h3>
+
+                    <p>Повідомлення загубилися серед сотень інших, клієнти чекають відповіді днями, а ви навіть не помічаєте втрачених можливостей.</p>
+
+                </div>
+
+                <div class="pain-card fade-in">
+
+                    <div class="pain-icon">⏰</div>
+
+                    <h3>Відповідають повільно</h3>
+
+                    <p>Клієнт пише — відповідь через години. За цей час він вже купив у конкурента. Швидкість = гроші.</p>
+
+                </div>
+
+                <div class="pain-card fade-in">
+
+                    <div class="pain-icon">👥</div>
+
+                    <h3>Немає контролю</h3>
+
+                    <p>Хто відповів? Що пообіцяли? На якому етапі угода? Без системи ви працюєте наосліп.</p>
+
+                </div>
+
+                <div class="pain-card fade-in">
+
+                    <div class="pain-icon">📊</div>
+
+                    <h3>Немає аналітики</h3>
+
+                    <p>Звідки заявки? Де просадки? Хто "тягне" план? Без даних неможливо приймати правильні рішення.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <section class="solution" id="solution">
+
+        <div class="container">
+
+            <div class="section-header fade-in">
+
+                <h2>Що ви отримуєте з Reelixy</h2>
+
+                <p>Перетворіть хаос на систему: діалоги → ліди → етапи → угоди → гроші</p>
+
+            </div>
+
+            <div class="solution-grid">
+
+                <div class="solution-card fade-in">
+
+                    <div class="solution-number">1</div>
+
+                    <h3>Єдиний центр комунікацій</h3>
+
+                    <p>Всі звернення та переписки — в одному робочому просторі, щоб команда не стрибала між додатками і не втрачала контекст.</p>
+
+                </div>
+
+                <div class="solution-card fade-in">
+
+                    <div class="solution-number">2</div>
+
+                    <h3>Воронка продажів, яка реально працює</h3>
+
+                    <p>Ліди автоматично потрапляють в CRM, розподіляються по етапах, фіксуються статуси, дедлайни, відповідальні. Ви бачите, де застрягли угоди і чому.</p>
+
+                </div>
+
+                <div class="solution-card fade-in">
+
+                    <div class="solution-number">3</div>
+
+                    <h3>AI-агенти як "прискорювач" продажів</h3>
+
+                    <p>Зробимо кастом під ваші задачі. AI обробляє перші повідомлення, кваліфікує лідів, відповідає на часті питання і передає "гарячих" клієнтів менеджерам.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <section class="audience" id="audience">
+
+        <div class="container">
+
+            <div class="section-header fade-in">
+
+                <h2>Кому підходить Reelixy</h2>
+
+                <p>Бізнесам, які отримують заявки через Instagram/Direct та месенджери</p>
+
+            </div>
+
+            <div class="audience-grid">
+
+                <div class="audience-item fade-in">
+
+                    <div class="audience-icon">🛍️</div>
+
+                    <h4>E-commerce</h4>
+
+                    <p>Інтернет-магазини</p>
+
+                </div>
+
+                <div class="audience-item fade-in">
+
+                    <div class="audience-icon">💼</div>
+
+                    <h4>Онлайн-послуги</h4>
+
+                    <p>Консалтинг, коучинг</p>
+
+                </div>
+
+                <div class="audience-item fade-in">
+
+                    <div class="audience-icon">🎓</div>
+
+                    <h4>Освітні проєкти</h4>
+
+                    <p>Школи, курси</p>
+
+                </div>
+
+                <div class="audience-item fade-in">
+
+                    <div class="audience-icon">🏢</div>
+
+                    <h4>Агентства</h4>
+
+                    <p>Маркетинг, дизайн</p>
+
+                </div>
+
+                <div class="audience-item fade-in">
+
+                    <div class="audience-icon">👨‍⚕️</div>
+
+                    <h4>Локальні сервіси</h4>
+
+                    <p>Клініки, салони</p>
+
+                </div>
+
+                <div class="audience-item fade-in">
+
+                    <div class="audience-icon">⭐</div>
+
+                    <h4>Експерти</h4>
+
+                    <p>Фрілансери, блогери</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <section class="ai-section" id="ai">
+
+        <div class="container">
+
+            <div class="ai-content">
+
+                <div class="ai-text fade-in">
+
+                    <h2>AI-агенти — ваш новий відділ продажів</h2>
+
+                    <p>Reelixy робить кастом під ваші задачі. Налаштуйте AI так, як потрібно саме вашему бізнесу.</p>
+
+                    <div class="ai-features">
+
+                        <div class="ai-feature">
+
+                            <div class="ai-feature-icon">⚡</div>
+
+                            <div>
+
+                                <h4>Миттєві відповіді</h4>
+
+                                <p>Клієнт отримує відповідь за секунди, 24/7</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="ai-feature">
+
+                            <div class="ai-feature-icon">🎯</div>
+
+                            <div>
+
+                                <h4>Кваліфікація лідів</h4>
+
+                                <p>AI визначає гарячих клієнтів автоматично</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="ai-feature">
+
+                            <div class="ai-feature-icon">💰</div>
+
+                            <div>
+
+                                <h4>Доведення до оплати</h4>
+
+                                <p>Супровід клієнта на всіх етапах воронки</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="ai-feature">
+
+                            <div class="ai-feature-icon">📈</div>
+
+                            <div>
+
+                                <h4>Аналітика діалогів</h4>
+
+                                <p>Розуміння, що працює, а що ні</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <section class="cta-section" id="contact">
+
+        <div class="container">
+
+            <h2 class="fade-in">Готові перетворити повідомлення на продажі?</h2>
+
+            <p class="fade-in">Забронюйте безкоштовну демо-зустріч. Налаштування займе 15 хвилин.</p>
+
+            <a href="https://calendar.app.google/y3pmdjWDh4fUoBZm7" class="cta-btn-white fade-in" target="_blank" rel="noopener noreferrer">📅 Замовити демо</a>
+
+        </div>
+
+    </section>
+
+
+
+
+    <section class="contact-section">
+
+        <div class="container">
+
+            <h2 class="fade-in">Зв'яжіться з нами</h2>
+
+            <div class="contact-links">
+
+                <a href="https://t.me/reelixy_com" class="contact-link fade-in" target="_blank" rel="noopener noreferrer">
+
+                    <div class="contact-icon">✈️</div>
+
+                    <span>@reelixy_com</span>
+
+                </a>
+
+                <a href="mailto:info@reelixy.com" class="contact-link fade-in">
+
+                    <div class="contact-icon">📧</div>
+
+                    <span>info@reelixy.com</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <script>
+
+        // Smooth scroll for internal navigation only
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+            anchor.addEventListener('click', function (e) {
+
+                const href = this.getAttribute('href');
+
+                // Only prevent default for internal page anchors
+
+                if (href.length > 1 && !href.includes('calendar.app.google') && !href.includes('t.me') && !href.includes('mailto:')) {
+
+                    e.preventDefault();
+
+                    const target = document.querySelector(href);
+
+                    if (target) {
+
+                        target.scrollIntoView({
+
+                            behavior: 'smooth',
+
+                            block: 'start'
+
+                        });
+
+                    }
+
+                }
+
+            });
+
+        });
+
+
+
+
+        // Intersection Observer for fade-in animations
+
+        const observerOptions = {
+
+            threshold: 0.1,
+
+            rootMargin: '0px 0px -50px 0px'
+
+        };
+
+
+
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('visible');
+
+                }
+
+            });
+
+        }, observerOptions);
+
+
+
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+
+            observer.observe(el);
+
+        });
+
+
+
+
+        // Header scroll effect
+
+        window.addEventListener('scroll', () => {
+
+            const header = document.querySelector('header');
+
+            const currentScroll = window.pageYOffset;
+
+
+
+            if (currentScroll > 100) {
+
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.15)';
+
+            } else {
+
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
